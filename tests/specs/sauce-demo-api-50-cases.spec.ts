@@ -22,7 +22,14 @@ const apiCases: ApiCase[] = Array.from({ length: 50 }, (_, index) => ({
 }));
 
 for (const [index, apiCase] of apiCases.entries()) {
-  test(`[${apiCase.id}] ${apiCase.title}`, async ({ request }) => {
+  const tags = [
+    '@api',
+    '@regression',
+    `@${apiCase.resource}`,
+    ...(apiCase.disposition === 'pass' ? ['@sanity'] : []),
+  ];
+
+  test(`[${apiCase.id}] ${apiCase.title} ${tags.join(' ')}`, async ({ request }) => {
     test.info().annotations.push(
       { type: 'case-id', description: apiCase.id },
       { type: 'suite', description: 'JSONPlaceholder API' },

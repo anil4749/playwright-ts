@@ -18,7 +18,6 @@ dotenv.config({ path: '.env' });
 // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
 export const BASE_URL = process.env.URL || 'https://www.saucedemo.com';
 export const STORAGE_STATE_PATH = path.join(__dirname, 'playwright/.auth');
-const customLoggerPath = require.resolve('vasu-playwright-utils/custom-logger');
 // export const EMPTY_STORAGE_STATE = path.join(__dirname, './tests/testdata/empty-storage-state.json');
 
 export default defineConfig({
@@ -141,6 +140,19 @@ export default defineConfig({
         launchOptions: {
           args: ['--disable-web-security'],
           // channel: 'chrome',
+          slowMo: 0,
+          headless: true,
+        },
+      },
+    },
+
+    {
+      name: 'safari',
+      dependencies: ['setup'],
+      use: {
+        ...devices['Desktop Safari'],
+        viewport: { width: 1600, height: 1000 },
+        launchOptions: {
           slowMo: 0,
           headless: true,
         },

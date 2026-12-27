@@ -21,8 +21,32 @@ if (uniqueIds.size !== sauceDemo500Cases.length) {
   throw new Error('Duplicate case IDs found in the 500-case registry');
 }
 
+function featureTags(caseRecord: SauceDemoCase): string[] {
+  const text = `${caseRecord.category} ${caseRecord.title}`.toLowerCase();
+  const tags: string[] = [];
+
+  if (text.includes('login') || text.includes('username') || text.includes('password')) tags.push('@login');
+  if (text.includes('logout')) tags.push('@logout');
+  if (text.includes('cart')) tags.push('@cart');
+  if (text.includes('checkout') || text.includes('order confirmation')) tags.push('@checkout');
+  if (text.includes('sorting') || text.includes('search')) tags.push('@product-search', '@sorting');
+  if (text.includes('product') || text.includes('inventory')) tags.push('@product');
+  if (text.includes('menu')) tags.push('@menu');
+  if (text.includes('network') || text.includes('http ') || text.includes('timeout') || text.includes('redirect')) tags.push('@network');
+
+  return tags;
+}
+
 function testName(caseRecord: SauceDemoCase): string {
-  return `[${caseRecord.id}] ${caseRecord.category} - ${caseRecord.title}`;
+  const tags = [
+    ...caseRecord.tags,
+    '@web',
+    '@regression',
+    ...(caseRecord.disposition === 'pass' ? ['@sanity'] : []),
+    ...featureTags(caseRecord),
+  ];
+
+  return `[${caseRecord.id}] ${caseRecord.category} - ${caseRecord.title} ${tags.join(' ')}`;
 }
 
 async function runValidCase(

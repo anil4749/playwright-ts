@@ -9,7 +9,7 @@ test.describe.configure({ mode: 'parallel' });
  * To run tests with different user storageStates in the same spec file then isolate them in to test.describe blocks
  * See https://playwright.dev/docs/next/auth#multiple-signed-in-roles
  */
-test.describe('Saucedemo tests for successful, unsuccessful logins and add products to cart @smoke', () => {
+test.describe('Saucedemo tests for successful, unsuccessful logins and add products to cart @smoke @sanity @regression @web @login', () => {
   // standardUserCredentials storageState is set for all the tests in this test.describe block
   test.use({ storageState: getUserAuthPath(standardUserCredentials) });
   test('Saucedemo tests - Successful login will display Products Page', async ({ loginPage, productsPage }) => {
@@ -21,7 +21,7 @@ test.describe('Saucedemo tests for successful, unsuccessful logins and add produ
   // To run tests with different user storageState in the same spec file then isolate them in to test.describe blocks
   test.describe(() => {
     test.use({ storageState: getUserAuthPath(visualTestUserCredentials) });
-    test('Saucedemo test - Add product to cart', async ({ loginPage, productsPage, miniCartPage }) => {
+    test('Saucedemo test - Add product to cart @sanity @regression @web @cart @product', async ({ loginPage, productsPage, miniCartPage }) => {
       await loginPage.navigateToSauceDemoInventoryPage();
       await productsPage.verifyProductsPageIsDisplayed();
       await productsPage.addToCartByProductNumber(1);
@@ -33,7 +33,7 @@ test.describe('Saucedemo tests for successful, unsuccessful logins and add produ
   // To run tests with out storageState in the same spec file then isolate them in to test.describe blocks
   test.describe(() => {
     test.use({ storageState: { cookies: [], origins: [] } });
-    test('Saucedemo test - Products page is not displayed on failed login', async ({ loginPage, productsPage }) => {
+    test('Saucedemo test - Products page is not displayed on failed login @sanity @regression @web @login', async ({ loginPage, productsPage }) => {
       await loginPage.navigateToSauceDemoInventoryPage(); // Since we are not loading any storageState, we should see Login page
       await loginPage.loginWithInvalidCredentials();
       // verifying Login is still displayed

@@ -8,7 +8,7 @@ test.describe.configure({ mode: 'parallel' });
  * To run tests with different user storageStates in the same spec file then isolate them in to test.describe blocks
  * See https://playwright.dev/docs/next/auth#multiple-signed-in-roles
  */
-test.describe('Saucedemo tests for successful, unsuccessful logins and add products to cart @smoke', () => {
+test.describe('Saucedemo tests for successful, unsuccessful logins and add products to cart @smoke @sanity @regression @web @login', () => {
   // beforEach hook to navigate to home page in each test
   test.beforeEach('Navigating to sauce demo page', async ({ loginPage }) => {
     await loginPage.navigateToSauceDemoLoginPage();
@@ -19,7 +19,7 @@ test.describe('Saucedemo tests for successful, unsuccessful logins and add produ
     await productsPage.verifyProductsPageIsDisplayed();
   });
 
-  test('Saucedemo test - Add product to cart', async ({ loginPage, productsPage, miniCartPage }) => {
+  test('Saucedemo test - Add product to cart @sanity @regression @web @cart @product', async ({ loginPage, productsPage, miniCartPage }) => {
     await loginPage.loginWithValidCredentials(visualTestUserCredentials);
     await productsPage.verifyProductsPageIsDisplayed();
     await productsPage.addToCartByProductNumber(1);
@@ -27,7 +27,7 @@ test.describe('Saucedemo tests for successful, unsuccessful logins and add produ
     await miniCartPage.verifyMiniCartCount('1');
   });
 
-  test('Saucedemo test - Products page is not displayed on failed login', async ({ loginPage, productsPage }) => {
+  test('Saucedemo test - Products page is not displayed on failed login @sanity @regression @web @login', async ({ loginPage, productsPage }) => {
     await loginPage.loginWithInvalidCredentials();
     // verifying Login is still displayed
     await loginPage.verifyLoginPageIsDisplayed();
